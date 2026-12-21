@@ -255,13 +255,12 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
 /* invitación a arrastrar el comparador */
 .knob{width:76px;height:76px}
 .knob::before,.knob::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--blue);opacity:0;pointer-events:none}
-.cmp:not(.touched) .knob::before{animation:ring 1.8s ease-out infinite}
-.cmp:not(.touched) .knob::after{animation:ring 1.8s ease-out .6s infinite}
-@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.3);opacity:0}}
-.cmp:not(.touched) .knob{animation:nudge 2.6s ease-in-out infinite!important}
-@keyframes nudge{0%,55%,100%{translate:0}65%{translate:-16px}75%{translate:10px}85%{translate:-6px}}
-.cmp:not(.touched) .bar::before{animation:glow 1.8s ease-in-out infinite}
-@keyframes glow{50%{width:4px;left:-2px;box-shadow:0 0 34px 6px var(--blue)}}
+.cmp:not(.touched) .knob::before{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+.cmp:not(.touched) .knob{animation:nudge 3.6s ease-in-out infinite!important}
+@keyframes nudge{0%,70%,100%{translate:0}78%{translate:-8px}86%{translate:4px}}
+.cmp:not(.touched) .bar::before{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 26px 2px var(--blue)}}
 .lbl{position:absolute;top:calc(50% + 54px);left:0;transform:translateX(-50%);white-space:nowrap;padding:8px 16px;border-radius:999px;background:var(--blue);color:#04203a;font-size:19px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;transition:opacity .4s}
 .lbl::before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;background:var(--blue);transform:translateX(-50%) rotate(45deg)}
 .cmp.touched .lbl{opacity:0}
@@ -532,9 +531,10 @@ const count=s=>s.querySelectorAll('[data-n]').forEach(e=>{const t=+e.dataset.n,s
 
 // comparadores
 const setP=(c,p)=>{c.style.setProperty('--p',p+'%');c.querySelector('.knob').setAttribute('aria-valuenow',Math.round(p))};
+let first=true;
 S.forEach(s=>s.querySelectorAll('.cmp').forEach(c=>{
  const bar=document.createElement('div');bar.className='bar';
- bar.innerHTML='<button class="knob" role="slider" aria-label="Comparar hoy y propuesta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><svg viewBox="0 0 24 24" fill="none" stroke="#04203a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button><span class="lbl">Arrastra para comparar</span>';
+ bar.innerHTML='<button class="knob" role="slider" aria-label="Comparar hoy y propuesta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><svg viewBox="0 0 24 24" fill="none" stroke="#04203a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>'+(first?'<span class="lbl">Arrastra para comparar</span>':'');first=false;
  c.appendChild(bar);
  const at=e=>{const r=c.getBoundingClientRect();return Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))};
  c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);c.classList.add('drag','shown','touched');s.classList.add('rev');setP(c,at(e))});
