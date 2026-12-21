@@ -50,8 +50,15 @@ h2{font-size:84px;max-width:1400px}
 .pill small{display:block;font-size:20px;color:#05325a}
 
 /* tarjetas */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:60px}
-.cards .card{min-height:600px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px}
+.cards{grid-template-rows:auto auto 1fr auto;row-gap:0}
+.cards .card{padding:32px 36px 30px;display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
+.ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(31,163,242,.14);border:1px solid rgba(31,163,242,.4);margin-bottom:16px;transition:transform .35s,background .35s}
+.ico svg,.more summary svg{fill:none;stroke:var(--blue2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico svg{width:34px;height:34px}
+.card:hover .ico{transform:rotate(-6deg) scale(1.06);background:rgba(31,163,242,.25)}
+.more summary span{display:flex;align-items:center;gap:12px}
+.more summary svg{width:24px;height:24px;stroke:var(--blue)}
 .card{border:1px solid var(--line);border-radius:30px;background:var(--panel);backdrop-filter:blur(14px);padding:40px 40px 36px;display:flex;flex-direction:column}
 .card h3{margin:0 0 24px;font-size:40px;line-height:1.1;font-weight:800;color:var(--blue2);font-variation-settings:"wdth" 108}
 .card ul{margin:0;padding:0;list-style:none;font-size:27px;line-height:1.35;color:#cfdaee}
@@ -182,7 +189,7 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
 .card:hover::after{opacity:1}
 .card li{transition:color .25s,padding-left .25s}
 .card li:hover{color:#fff;padding-left:8px}
-.more{margin-top:auto;padding-top:24px}
+.more{padding-top:24px;align-self:start}
 .more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:20px;font-weight:700;color:var(--blue);padding:12px 18px;border-radius:14px;background:rgba(31,163,242,.1);border:1px solid rgba(31,163,242,.3);transition:background .25s}
 .more summary::-webkit-details-marker{display:none}
 .more summary:hover{background:rgba(31,163,242,.2)}
@@ -294,19 +301,19 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
   <h2 data-a>Lo que ya encontramos<br>en servicelab.ai</h2>
   <div class="cards" data-px="8">
     <article class="card" data-a style="--d:2">
-      <h3>5 problemas para las IA</h3>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></div><h3>5 problemas para las IA</h3>
       <ul><li>El código solo dice «ServiceLab AI»</li><li>No hay mapa del sitio ni robots.txt</li><li>Todo vive en una sola dirección</li><li>Sin descripción ni datos de la empresa</li><li>Dice estar en inglés y está en español</li></ul>
-      <details class="more"><summary>Cómo lo resolvemos</summary><p>Construimos el sitio en WordPress para que el texto esté en el código, con páginas propias, mapa del sitio y llms.txt.</p></details>
+      <details class="more"><summary><span><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Cómo lo resolvemos</span></summary><p>Construimos el sitio en WordPress para que el texto esté en el código, con páginas propias, mapa del sitio y llms.txt.</p></details>
     </article>
     <article class="card" data-a style="--d:3">
-      <h3>3 en los que el cliente se pierde</h3>
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div><h3>3 en los que el cliente se pierde</h3>
       <ul><li>Varios segundos de pantalla negra al entrar</li><li>Tres correos y teléfonos distintos</li><li>«Agenda una demo» lleva a un formulario sin fecha ni hora</li></ul>
-      <details class="more"><summary>Cómo lo resolvemos</summary><p>La página abre de inmediato, hay un solo contacto y la demo se agenda con fecha y hora.</p></details>
+      <details class="more"><summary><span><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Cómo lo resolvemos</span></summary><p>La página abre de inmediato, hay un solo contacto y la demo se agenda con fecha y hora.</p></details>
     </article>
     <article class="card" data-a style="--d:4">
-      <h3>1 que impide medir</h3>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/><path d="M8 21v-1"/></svg></div><h3>1 que impide medir</h3>
       <ul><li>Google Analytics está instalado con un código de ejemplo, así que no cuenta ninguna visita</li></ul>
-      <details class="more"><summary>Cómo lo resolvemos</summary><p>Configuramos Google Analytics 4 desde el primer día y medimos de nuevo a los 60 días.</p></details>
+      <details class="more"><summary><span><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>Cómo lo resolvemos</span></summary><p>Configuramos Google Analytics 4 desde el primer día y medimos de nuevo a los 60 días.</p></details>
     </article>
   </div>
 </section>
