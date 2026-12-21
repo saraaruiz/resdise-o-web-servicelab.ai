@@ -209,6 +209,34 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
 .inc details p{margin:0;padding:0 20px 16px;font-size:21px;line-height:1.4;color:var(--mute);animation:open .35s ease}
 .end .glow{filter:drop-shadow(0 0 40px rgba(31,163,242,.55));animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{50%{filter:drop-shadow(0 0 70px rgba(31,163,242,.9))}}
+/* carrusel dentro del comparador */
+.car{position:absolute;inset:0;overflow:hidden;background:#050b18}
+.car .tr{display:flex;height:100%;transition:transform .7s cubic-bezier(.65,0,.25,1)}
+.car figure{flex:0 0 100%;margin:0;height:100%;padding:70px 34px 84px;display:flex;flex-direction:column;gap:12px}
+.car figure img{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:12px}
+.car figcaption{font-size:20px;color:var(--mute);text-align:center}
+.cnav{position:absolute;right:20px;bottom:18px;display:flex;align-items:center;gap:12px;z-index:2}
+.cnav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(92,192,255,.5);background:rgba(4,9,22,.85);cursor:pointer;display:grid;place-items:center;transition:background .25s}
+.cnav button:hover{background:var(--blue)}
+.cnav svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:8px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);transition:width .3s,background .3s}
+.dots i.on{width:28px;border-radius:6px;background:var(--blue)}
+.fit{object-fit:contain!important;background:#050b18}
+.brw{position:absolute;inset:0;display:flex;flex-direction:column;background:#050b18;padding:64px 26px 22px}
+.url{display:flex;align-items:center;gap:12px;background:#0d1830;border:1px solid #1d2d4d;border-radius:12px;padding:10px 16px;font:500 21px "JetBrains Mono",monospace;color:#c3cde0;margin-bottom:12px}
+.url b{color:#ff8a8a;font-weight:600}
+.url i{width:12px;height:12px;border-radius:50%;background:#2a3a58;flex:none}
+.brw img{flex:1;min-height:0;width:100%;object-fit:contain}
+.brw small{font-size:19px;color:var(--mute);margin-top:10px}
+.brw small b{color:#ff8a8a;font-weight:600}
+.map{height:100%;padding:76px 40px 90px;display:flex;flex-direction:column;gap:18px;background:radial-gradient(circle at 50% 0,#0f2a52,#050b18 70%)}
+.map .root{align-self:center;font:600 26px "JetBrains Mono",monospace;padding:12px 26px;border-radius:14px;background:var(--blue);color:#04203a}
+.map .br{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:14px}
+.map .col{display:flex;flex-direction:column;gap:8px}
+.map .p{font:500 19px "JetBrains Mono",monospace;padding:10px 12px;border-radius:10px;border:1px solid rgba(92,192,255,.45);background:rgba(31,163,242,.12);color:#dbe9ff}
+.map .p.sub{margin-left:18px;font-size:17px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+.map p{margin:auto 0 0;font-size:22px;line-height:1.35;text-align:center;color:#dbe5f7}
 @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
 
 /* versión estática (PDF) */
@@ -312,9 +340,9 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
   <div class="split">
     <div class="stat" data-a data-px="14" style="--d:2"><div class="n" data-n="53"><span>53</span><small>%</small></div><p>de las visitas desde el celular se van si la página tarda más de 3 segundos en cargar.</p><cite>Google, The Need for Mobile Speed, 2016</cite></div>
     <div class="right" data-a data-px="6" style="--d:3">
-      <div class="cmp" style="--ar:1536/695">
-        <div class="lay bef"><img src="img/s4-hoy.jpg" alt="Pantalla negra de carga de servicelab.ai"><span class="chip">Hoy · los primeros segundos en servicelab.ai</span></div>
-        <div class="lay aft"><div class="grid g4"><img src="img/s4-hyperbolic.jpg" alt="Inicio de Hyperbolic"><img src="img/s4-cemiar.jpg" alt="Inicio de Cemiar"><img src="img/s4-brako.jpg" alt="Inicio de Bra-ko"></div><span class="chip">Así lo hacen Hyperbolic, Cemiar y Bra-ko</span></div>
+      <div class="cmp" data-rev="0" style="--ar:1100/620">
+        <div class="lay bef"><img class="fit" src="img/s4-hoy.jpg" alt="Pantalla negra de carga de servicelab.ai"><span class="chip">Hoy · los primeros segundos en servicelab.ai</span></div>
+        <div class="lay aft"><div class="car"><div class="tr"><figure><img src="img/s4-hyperbolic.jpg" alt="Inicio de Hyperbolic"><figcaption>Hyperbolic · mensaje grande y dos botones claros</figcaption></figure><figure><img src="img/s4-cemiar.jpg" alt="Inicio de Cemiar"><figcaption>Cemiar · titular, botón principal y logos de clientes</figcaption></figure><figure><img src="img/s4-brako.jpg" alt="Inicio de Bra-ko"><figcaption>Bra-ko · una frase y un solo botón</figcaption></figure></div><div class="cnav"><button class="cp" aria-label="Anterior referente"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dots"></span><button class="cn" aria-label="Siguiente referente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div></div><span class="chip">Así lo hacen Hyperbolic, Cemiar y Bra-ko</span></div>
       </div>
       <p class="cap">Un mensaje claro, «Agenda una demo» arriba a la derecha y un botón para ver los productos. <b>Así debería abrir servicelab.ai.</b></p>
     </div>
@@ -323,21 +351,26 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
 </section>
 
 <!-- 5 · Productos -->
-<section class="s" data-t="5 productos en una sola página">
+<section class="s" data-t="Productos en una sola dirección">
   <img class="bg" src="img/bg.jpg" alt="">
   <img class="logo" src="img/logo.png" alt="">
-  <h2 data-a>Sus 5 productos viven<br>en una sola página</h2>
+  <h2 data-a>Todos sus productos viven<br>en una sola dirección</h2>
   <div class="split">
     <div class="stat" data-a data-px="14" style="--d:2"><div class="n" data-n="61"><span>61</span><small>%</small></div><p>de los compradores B2B prefiere decidir sin hablar con un vendedor. La página del producto tiene que hacer ese trabajo.</p><cite>Gartner, 2025</cite></div>
     <div class="right" data-a data-px="6" style="--d:3">
-      <div class="cmp" style="--ar:1096/497">
-        <div class="lay bef"><img src="img/s5-hoy.jpg" alt="Sección de soluciones de servicelab.ai"><span class="chip">Hoy · servicelab.ai/#soluciones</span></div>
-        <div class="lay aft"><div class="grid g5"><img src="img/s5-hyperbolic.jpg" alt="Lista de productos de Hyperbolic"><img src="img/s5-industrias.jpg" alt="Carrusel de industrias"><img src="img/s5-productos.jpg" alt="Grilla de productos"></div><span class="chip">Así lo hacen Hyperbolic y otros referentes</span></div>
+      <div class="cmp" data-rev="0" style="--ar:1100/620">
+        <div class="lay bef"><div class="brw"><div class="url"><i></i>servicelab.ai/<b>#soluciones</b></div><img src="img/s5-hoy.jpg" alt="Sección de soluciones de servicelab.ai"><small>Inicio, productos y contacto cambian solo el final <b>#</b>: para Google y las IA es una sola página.</small></div><span class="chip">Hoy · servicelab.ai/#soluciones</span></div>
+        <div class="lay aft"><div class="car"><div class="tr"><figure><div class="map"><div class="root">servicelab.ai</div><div class="br">
+<div class="col"><span class="p">/soluciones</span><span class="p sub">/soluciones/claritylens</span><span class="p sub">/soluciones/qa-agent</span><span class="p sub">/soluciones/kognia</span><span class="p sub">/soluciones/pii</span></div>
+<div class="col"><span class="p">/industrias</span><span class="p">/casos</span></div>
+<div class="col"><span class="p">/nosotros</span><span class="p">/eventos</span></div>
+<div class="col"><span class="p">/contacto</span><span class="p">/llms.txt</span><span class="p">/sitemap.xml</span></div>
+</div><p>Cada producto con su propia dirección: Google la indexa y una IA la puede citar.</p></div><figcaption>Propuesta · nuevas direcciones del sitio</figcaption></figure><figure><img src="img/s5-hyperbolic.jpg" alt="Lista de productos de Hyperbolic"><figcaption>Hyperbolic · lista para elegir producto</figcaption></figure><figure><img src="img/s5-industrias.jpg" alt="Carrusel de industrias"><figcaption>Dribbble · carrusel para recorrer industrias</figcaption></figure><figure><img src="img/s5-productos.jpg" alt="Grilla de productos"><figcaption>Dribbble · tarjetas con nombre y una línea por producto</figcaption></figure></div><div class="cnav"><button class="cp" aria-label="Anterior referente"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dots"></span><button class="cn" aria-label="Siguiente referente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div></div><span class="chip">Propuesta y referentes</span></div>
       </div>
-      <p class="cap">Una lista para elegir producto, un carrusel para recorrerlos y tarjetas con nombre y una línea de qué hace cada uno. <b>Así encuentra el cliente lo que busca.</b></p>
+      <p class="cap">Creamos una dirección propia para cada producto y sección, y las presentamos con lista, carrusel y tarjetas. <b>Así Google y las IA encuentran cada producto, y el cliente también.</b></p>
     </div>
   </div>
-  <p class="foot"><span>Captura de servicelab.ai. Referentes: hyperbolic.ai y dos diseños publicados en Dribbble.</span></p>
+  <p class="foot"><span>Captura de servicelab.ai. Direcciones propuestas, nombres por definir. Referentes: hyperbolic.ai y Dribbble.</span></p>
 </section>
 
 <!-- 6 · Demo -->
@@ -486,9 +519,17 @@ S.forEach(s=>s.querySelectorAll('.cmp').forEach(c=>{
  bar.querySelector('.knob').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;e.preventDefault();e.stopPropagation();
   const p=parseFloat(getComputedStyle(c).getPropertyValue('--p'))||100;c.classList.add('shown');s.classList.add('rev');setP(c,Math.max(0,Math.min(100,p+(e.key=='ArrowLeft'?-10:10))))});
 }));
-const reveal=s=>{const c=s.querySelector('.cmp');if(!c||s.classList.contains('rev'))return false;c.classList.add('shown');s.classList.add('rev');setP(c,50);return true};
-const reset=s=>{s.classList.remove('rev');s.querySelectorAll('.cmp').forEach(c=>{c.classList.remove('shown');setP(c,100)})};
+const reveal=s=>{const c=s.querySelector('.cmp');if(!c||s.classList.contains('rev'))return false;c.classList.add('shown');s.classList.add('rev');setP(c,+(c.dataset.rev??50));return true};
+const reset=s=>{cars.forEach(c=>{if(s.contains(c.car))c.reset()});s.classList.remove('rev');s.querySelectorAll('.cmp').forEach(c=>{c.classList.remove('shown');setP(c,100)})};
 
+// carruseles de referentes: flechas, puntos y avance automático
+const cars=[...document.querySelectorAll('.car')].map(car=>{const tr=car.querySelector('.tr'),n=tr.children.length,dots=car.querySelector('.dots');let k=0,hov=false;
+ dots.innerHTML='<i></i>'.repeat(n);
+ const show=j=>{k=(j+n)%n;tr.style.transform=`translateX(${-k*100}%)`;[...dots.children].forEach((d,x)=>d.classList.toggle('on',x===k))};
+ car.querySelectorAll('.cnav button').forEach(b=>{b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();show(k+(b.classList.contains('cn')?1:-1))})});
+ car.addEventListener('pointerenter',()=>hov=true);car.addEventListener('pointerleave',()=>hov=false);
+ show(0);return {car,show,tick:()=>{const sl=car.closest('.s');if(!hov&&sl.classList.contains('on')&&sl.classList.contains('rev'))show(k+1)},reset:()=>show(0)}});
+setInterval(()=>cars.forEach(c=>c.tick()),3800);
 // navegación
 const go=(n,fromHash)=>{n=Math.max(0,Math.min(N-1,n));if(n===i&&S[i].classList.contains('on'))return;
  S[i].classList.remove('on');const old=S[i];setTimeout(()=>{if(!old.classList.contains('on'))reset(old)},450);
