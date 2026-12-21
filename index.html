@@ -237,6 +237,11 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
 .map .p{font:500 19px "JetBrains Mono",monospace;padding:10px 12px;border-radius:10px;border:1px solid rgba(92,192,255,.45);background:rgba(31,163,242,.12);color:#dbe9ff}
 .map .p.sub{margin-left:18px;font-size:17px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
 .map p{margin:auto 0 0;font-size:22px;line-height:1.35;text-align:center;color:#dbe5f7}
+.cmp video{width:100%;height:100%;display:block}
+.timer{position:absolute;left:18px;bottom:18px;display:flex;align-items:baseline;gap:12px;padding:10px 18px;border-radius:14px;background:rgba(4,9,22,.85);backdrop-filter:blur(8px)}
+.timer b{font:600 40px "JetBrains Mono",monospace;color:var(--blue);font-variant-numeric:tabular-nums}
+.timer span{font-size:19px;color:var(--mute)}
+.timer.ok b{color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
 
 /* versión estática (PDF) */
@@ -341,13 +346,13 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
     <div class="stat" data-a data-px="14" style="--d:2"><div class="n" data-n="53"><span>53</span><small>%</small></div><p>de las visitas desde el celular se van si la página tarda más de 3 segundos en cargar.</p><cite>Google, The Need for Mobile Speed, 2016</cite></div>
     <div class="right" data-a data-px="6" style="--d:3">
       <div class="cmp" data-rev="0" style="--ar:1100/620">
-        <div class="lay bef"><img class="fit" src="img/s4-hoy.jpg" alt="Pantalla negra de carga de servicelab.ai"><span class="chip">Hoy · los primeros segundos en servicelab.ai</span></div>
+        <div class="lay bef"><video class="fit" id="carga" src="img/s4-carga.mp4" poster="img/s4-hoy.jpg" muted loop playsinline preload="auto" aria-label="Grabación de la pantalla de carga de servicelab.ai"></video><span class="chip">Hoy · pantalla de carga de servicelab.ai</span><div class="timer"><b id="tsec">0,0 s</b><span id="tlab">pantalla de carga…</span></div></div>
         <div class="lay aft"><div class="car"><div class="tr"><figure><img src="img/s4-hyperbolic.jpg" alt="Inicio de Hyperbolic"><figcaption>Hyperbolic · mensaje grande y dos botones claros</figcaption></figure><figure><img src="img/s4-cemiar.jpg" alt="Inicio de Cemiar"><figcaption>Cemiar · titular, botón principal y logos de clientes</figcaption></figure><figure><img src="img/s4-brako.jpg" alt="Inicio de Bra-ko"><figcaption>Bra-ko · una frase y un solo botón</figcaption></figure></div><div class="cnav"><button class="cp" aria-label="Anterior referente"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dots"></span><button class="cn" aria-label="Siguiente referente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div></div><span class="chip">Así lo hacen Hyperbolic, Cemiar y Bra-ko</span></div>
       </div>
       <p class="cap">Un mensaje claro, «Agenda una demo» arriba a la derecha y un botón para ver los productos. <b>Así debería abrir servicelab.ai.</b></p>
     </div>
   </div>
-  <p class="foot"><span>Captura de servicelab.ai. Referentes: hyperbolic.ai (Lapa Ninja), Cemiar y Bra-ko (Dribbble).</span></p>
+  <p class="foot"><span>Grabación de la carga de servicelab.ai; el tiempo varía según la conexión. Referentes: hyperbolic.ai, Cemiar y Bra-ko.</span></p>
 </section>
 
 <!-- 5 · Productos -->
@@ -530,12 +535,17 @@ const cars=[...document.querySelectorAll('.car')].map(car=>{const tr=car.querySe
  car.addEventListener('pointerenter',()=>hov=true);car.addEventListener('pointerleave',()=>hov=false);
  show(0);return {car,show,tick:()=>{const sl=car.closest('.s');if(!hov&&sl.classList.contains('on')&&sl.classList.contains('rev'))show(k+1)},reset:()=>show(0)}});
 setInterval(()=>cars.forEach(c=>c.tick()),3800);
+// video de la pantalla de carga con contador
+const vid=document.getElementById('carga'),tsec=document.getElementById('tsec'),tlab=document.getElementById('tlab'),tim=tsec.parentNode;
+const tickV=()=>{const t=vid.currentTime,ok=t>=8;tsec.textContent=(ok?8:t).toFixed(1).replace('.',',')+' s';tim.classList.toggle('ok',ok);tlab.textContent=ok?'hasta ver el sitio':'pantalla de carga…';if(!vid.paused)requestAnimationFrame(tickV)};
+vid.addEventListener('play',()=>requestAnimationFrame(tickV));
+const vidSync=()=>{if(vid.closest('.s').classList.contains('on')){if(vid.paused){vid.currentTime=0;vid.play().catch(()=>{})}}else vid.pause()};
 // navegación
 const go=(n,fromHash)=>{n=Math.max(0,Math.min(N-1,n));if(n===i&&S[i].classList.contains('on'))return;
  S[i].classList.remove('on');const old=S[i];setTimeout(()=>{if(!old.classList.contains('on'))reset(old)},450);
  i=n;S[i].classList.add('on');count(S[i]);
  $('#count').textContent=`${i+1} / ${N}`;$('#ttl').textContent=S[i].dataset.t;$('#prog').style.width=(i/(N-1)*100)+'%';
- $('#prev').disabled=i===0;
+ $('#prev').disabled=i===0;vidSync();
  if(!fromHash)history.replaceState(null,'','#s'+(i+1));
  [...$('#idx ol').children].forEach((li,k)=>li.firstChild.toggleAttribute('aria-current',k===i));};
 const next=()=>{if(!reveal(S[i]))go(i+1)},prev=()=>go(i-1);
