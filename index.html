@@ -394,7 +394,7 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
     <div class="right" data-a data-px="6" style="--d:3">
       <div class="cmp" data-rev="0" style="--ar:1100/620">
         <div class="lay bef"><div class="car" data-when="before"><div class="tr"><figure><img src="img/s6-hoy.jpg" alt="Sección de contacto de servicelab.ai"><figcaption>«Agenda una demo» lleva a esta sección de contacto</figcaption></figure><figure><img src="img/s6-formulario.jpg" alt="Formulario de contacto largo de servicelab.ai"><figcaption>Un formulario de 7 campos para pedir información, sin fecha ni hora</figcaption></figure></div><div class="cnav l"><button class="cp" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dots"></span><button class="cn" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div></div><span class="chip">Hoy · contacto en servicelab.ai</span></div>
-        <div class="lay aft"><img src="img/s6-cal.jpg" alt="Agenda de cal.com con calendario y horas" style="object-fit:contain;background:#111"><span class="chip">Así lo hace cal.com</span></div>
+        <div class="lay aft"><video class="fit" id="calv" src="img/s6-cal.mp4" poster="img/s6-cal.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo de agenda en cal.com: el cliente elige día y hora"></video><span class="chip">Así lo hace cal.com</span></div>
       </div>
       <p class="cap">El cliente elige día y hora ahí mismo. <b>Nadie tiene que esperar a que le respondan un correo.</b></p>
     </div>
@@ -543,6 +543,10 @@ const vid=document.getElementById('carga'),tsec=document.getElementById('tsec'),
 const tickV=()=>{const t=vid.currentTime,ok=t>=8;tsec.textContent=(ok?8:t).toFixed(1).replace('.',',')+' s';tim.classList.toggle('ok',ok);tlab.textContent=ok?'hasta ver el sitio':'pantalla de carga…';if(!vid.paused)requestAnimationFrame(tickV)};
 vid.addEventListener('play',()=>requestAnimationFrame(tickV));
 const vidSync=()=>{if(vid.closest('.s').classList.contains('on')){if(vid.paused){vid.currentTime=0;vid.play().catch(()=>{})}}else vid.pause()};
+// video de cal.com: corre solo cuando la propuesta está a la vista
+const calv=document.getElementById('calv');
+const calSync=()=>{const sl=calv.closest('.s');if(sl.classList.contains('on')&&sl.classList.contains('rev')){if(calv.paused)calv.play().catch(()=>{})}else if(!calv.paused){calv.pause();calv.currentTime=0}};
+setInterval(calSync,300);
 // navegación
 const go=(n,fromHash)=>{n=Math.max(0,Math.min(N-1,n));if(n===i&&S[i].classList.contains('on'))return;
  S[i].classList.remove('on');const old=S[i];setTimeout(()=>{if(!old.classList.contains('on'))reset(old)},450);
