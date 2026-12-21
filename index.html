@@ -225,6 +225,7 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
 .car figure img{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:12px}
 .car figcaption{font-size:20px;color:var(--mute);text-align:center}
 .cnav{position:absolute;right:20px;bottom:18px;display:flex;align-items:center;gap:12px;z-index:2}
+.cnav.l{right:auto;left:20px}
 .cnav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(92,192,255,.5);background:rgba(4,9,22,.85);cursor:pointer;display:grid;place-items:center;transition:background .25s}
 .cnav button:hover{background:var(--blue)}
 .cnav svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -391,8 +392,8 @@ h2 .ln>span{display:block;transform:translateY(105%);transition:transform .7s cu
   <div class="split">
     <div class="stat" data-a data-px="14" style="--d:2"><div class="n" data-n="7"><span>7</span><small> veces</small></div><p>más probable cerrar una conversación seria con un cliente si se le responde en la primera hora.</p><cite>Harvard Business Review, 2011</cite></div>
     <div class="right" data-a data-px="6" style="--d:3">
-      <div class="cmp" style="--ar:919/417">
-        <div class="lay bef"><img src="img/s6-hoy.jpg" alt="Formulario de contacto de servicelab.ai"><span class="chip">Hoy · contacto en servicelab.ai</span></div>
+      <div class="cmp" data-rev="0" style="--ar:1100/620">
+        <div class="lay bef"><div class="car" data-when="before"><div class="tr"><figure><img src="img/s6-hoy.jpg" alt="Sección de contacto de servicelab.ai"><figcaption>«Agenda una demo» lleva a esta sección de contacto</figcaption></figure><figure><img src="img/s6-formulario.jpg" alt="Formulario de contacto largo de servicelab.ai"><figcaption>Un formulario de 7 campos para pedir información, sin fecha ni hora</figcaption></figure></div><div class="cnav l"><button class="cp" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="dots"></span><button class="cn" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div></div><span class="chip">Hoy · contacto en servicelab.ai</span></div>
         <div class="lay aft"><img src="img/s6-cal.jpg" alt="Agenda de cal.com con calendario y horas" style="object-fit:contain;background:#111"><span class="chip">Así lo hace cal.com</span></div>
       </div>
       <p class="cap">El cliente elige día y hora ahí mismo. <b>Nadie tiene que esperar a que le respondan un correo.</b></p>
@@ -535,7 +536,7 @@ const cars=[...document.querySelectorAll('.car')].map(car=>{const tr=car.querySe
  const show=j=>{k=(j+n)%n;tr.style.transform=`translateX(${-k*100}%)`;[...dots.children].forEach((d,x)=>d.classList.toggle('on',x===k))};
  car.querySelectorAll('.cnav button').forEach(b=>{b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();show(k+(b.classList.contains('cn')?1:-1))})});
  car.addEventListener('pointerenter',()=>hov=true);car.addEventListener('pointerleave',()=>hov=false);
- show(0);return {car,show,tick:()=>{const sl=car.closest('.s');if(!hov&&sl.classList.contains('on')&&sl.classList.contains('rev'))show(k+1)},reset:()=>show(0)}});
+ show(0);return {car,show,tick:()=>{const sl=car.closest('.s'),want=car.dataset.when!=='before';if(!hov&&sl.classList.contains('on')&&sl.classList.contains('rev')===want)show(k+1)},reset:()=>show(0)}});
 setInterval(()=>cars.forEach(c=>c.tick()),3800);
 // video de la pantalla de carga con contador
 const vid=document.getElementById('carga'),tsec=document.getElementById('tsec'),tlab=document.getElementById('tlab'),tim=tsec.parentNode;
