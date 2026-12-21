@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rediseño web ServiceLab · BBG 360 Digital</title>
+<meta name="claude:search" content="Presentación interactiva de la propuesta de rediseño web de servicelab.ai, preparada para BBG 360 Digital. Once pantallas en azul eléctrico sobre fondo navy, con comparadores antes y después que se arrastran para ver el sitio de hoy frente a los referentes. Se navega como un deck con flechas, gestos o el índice de pantallas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#040916;--ink:#eef4ff;--mute:#8d9bb5;--dim:#5b6a86;--blue:#1fa3f2;--blue2:#5cc0ff;--panel:rgba(9,20,42,.72);--line:rgba(92,192,255,.22);--t:.42s cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:400 16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+
+/* escenario 1920x1080 escalado */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:center;overflow:hidden;background:var(--bg)}
+.s{position:absolute;inset:0;padding:96px 120px 84px;opacity:0;visibility:hidden;transition:opacity var(--t),visibility 0s linear .42s}
+.s.on{opacity:1;visibility:visible;transition:opacity var(--t)}
+.s>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transform:scale(1.04);transition:transform 9s ease-out}
+.s.on>.bg{transform:scale(1)}
+.s>*:not(.bg){position:relative;z-index:1}
+.logo{position:absolute!important;top:64px;right:110px;width:190px;opacity:.95}
+
+/* animación de entrada: rápida, sin teatro */
+[data-a]{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.s.on [data-a]{opacity:1;transform:none;transition-delay:calc(var(--d,0)*70ms + 80ms)}
+
+h1,h2{font-family:Archivo;font-variation-settings:"wdth" 112;font-weight:850;letter-spacing:-.01em;line-height:1.02;margin:0}
+h2{font-size:76px;max-width:1300px}
+.tag{font-size:21px;color:var(--mute);margin:0 0 14px}
+.tag b{color:var(--blue2);font-weight:600}
+.foot{position:absolute!important;left:120px;right:120px;bottom:40px;font-size:17px;color:var(--dim);display:flex;justify-content:space-between}
+
+/* portada */
+.cover{display:flex;flex-direction:column;justify-content:center}
+.cover .kick{position:absolute;top:70px;left:120px;font-size:22px;color:var(--mute)}
+.cover h1{font-size:200px;line-height:.92;letter-spacing:-.025em}
+.cover h1 span{color:var(--blue)}
+.pill{margin-top:72px;display:flex;align-items:center;gap:40px;width:max-content;padding:30px 44px;border-radius:26px;background:linear-gradient(120deg,rgba(31,163,242,.95),rgba(31,130,230,.85));box-shadow:0 30px 80px -30px rgba(31,163,242,.7)}
+.pill svg{width:70px;height:52px}
+.pill p{margin:0;font-size:30px;line-height:1.25;color:#04203a}
+.pill p b{color:#fff;font-weight:700}
+.pill i{width:2px;align-self:stretch;background:rgba(4,32,58,.35)}
+.pill small{display:block;font-size:20px;color:#05325a}
+
+/* tarjetas */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:64px}
+.card{border:1px solid var(--line);border-radius:30px;background:var(--panel);backdrop-filter:blur(14px);padding:40px 40px 36px;display:flex;flex-direction:column}
+.card h3{margin:0 0 22px;font-size:34px;line-height:1.1;font-weight:800;color:var(--blue2);font-variation-settings:"wdth" 108}
+.card ul{margin:0;padding:0;list-style:none;font-size:23px;line-height:1.35;color:#cfdaee}
+.card li{padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}
+.card li:first-child{border:0}
+.card .fix{margin-top:auto;padding-top:28px;font-size:22px;line-height:1.4;color:var(--ink)}
+.card .fix b{display:block;color:var(--blue);font-weight:700;font-size:19px;margin-bottom:6px}
+
+/* diapositivas de comparación */
+.split{display:grid;grid-template-columns:520px minmax(0,1fr);gap:72px;align-items:center;height:calc(100% - 200px);margin-top:26px}
+.stat .n{font-size:168px;font-weight:900;line-height:.9;color:var(--blue);font-variation-settings:"wdth" 118;letter-spacing:-.03em;white-space:nowrap}
+.stat .n small{font-size:.5em;font-weight:800;margin-left:.08em}
+.stat p{font-size:28px;line-height:1.3;margin:22px 0 12px;color:#dbe5f7}
+.stat cite{font-style:normal;font-size:18px;color:var(--dim)}
+.right{display:flex;flex-direction:column;gap:18px}
+.cmp{position:relative;width:100%;aspect-ratio:var(--ar,16/9);max-height:680px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#050b18;box-shadow:0 40px 90px -40px rgba(0,0,0,.9);user-select:none;touch-action:none;cursor:ew-resize}
+.cmp .lay{position:absolute;inset:0}
+.cmp .aft{clip-path:inset(0 0 0 var(--p,100%));transition:clip-path .9s cubic-bezier(.65,0,.25,1)}
+.cmp.drag .aft,.cmp.drag .bar{transition:none}
+.cmp .lay>img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.cmp .chip{position:absolute;top:16px;padding:7px 15px;border-radius:999px;font-size:17px;font-weight:600;background:rgba(4,9,22,.82);backdrop-filter:blur(8px);white-space:nowrap}
+.cmp .bef .chip{left:16px;color:#c3cde0}
+.cmp .aft .chip{right:16px;color:#04203a;background:var(--blue)}
+.bar{position:absolute;top:0;bottom:0;left:var(--p,100%);width:0;transition:left .9s cubic-bezier(.65,0,.25,1);z-index:3}
+.bar::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--blue);box-shadow:0 0 18px var(--blue)}
+.knob{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:0;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(31,163,242,.22),0 12px 30px rgba(0,0,0,.5);cursor:ew-resize}
+.knob svg{width:30px;height:30px}
+.knob:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.cmp:not(.shown) .knob{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(31,163,242,0),0 12px 30px rgba(0,0,0,.5)}}
+.cmp:not(.shown) .bar{left:calc(var(--p,100%) - 34px)}
+.cap{font-size:25px;line-height:1.35;color:#dbe5f7;max-width:1050px;opacity:.25;transition:opacity .6s}
+.cap b{color:var(--blue2);font-weight:600}
+.s.rev .cap{opacity:1}
+.hint{font-size:17px;color:var(--dim);display:flex;gap:10px;align-items:center}
+.hint kbd{font:600 14px Archivo;border:1px solid #2a3a58;border-radius:6px;padding:2px 7px;color:var(--mute)}
+
+/* collages de referentes */
+.grid{display:grid;gap:10px;padding:10px;height:100%;background:#050b18}
+.grid img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:12px}
+.g4{grid-template-columns:1fr 1fr;grid-template-rows:56% minmax(0,1fr)}
+.g4 img:first-child{grid-column:1/3}
+.g5{grid-template-columns:1fr 1fr;grid-template-rows:40% minmax(0,1fr)}
+.g5 img:first-child{grid-column:1/3;object-position:left top}
+
+/* paneles hechos en HTML */
+.code{height:100%;background:#03070f;padding:58px 48px 30px;font:400 25px/1.6 "JetBrains Mono",monospace;color:#4e5d78;white-space:pre}
+.code .hl{color:#fff;background:rgba(31,163,242,.22);outline:2px solid var(--blue);border-radius:6px;padding:1px 6px;box-shadow:0 0 30px rgba(31,163,242,.45)}
+.chat{height:100%;background:linear-gradient(160deg,#0d1b36,#071022);padding:72px 56px 40px;display:flex;flex-direction:column;gap:26px}
+.q{align-self:flex-end;max-width:78%;background:#1d2c4a;border-radius:22px 22px 6px 22px;padding:18px 24px;font-size:25px;line-height:1.35}
+.a{display:flex;gap:18px;font-size:24px;line-height:1.5;color:#d6e0f2}
+.a .av{flex:none;width:44px;height:44px;border-radius:50%;background:conic-gradient(from 200deg,#1fa3f2,#7fd2ff,#1fa3f2)}
+.a b{color:var(--blue2)}
+.a .src{display:inline-block;margin-top:12px;font-size:18px;padding:5px 12px;border-radius:999px;background:rgba(31,163,242,.15);color:var(--blue2)}
+.tech{height:100%;padding:70px 56px 40px;background:#060d1d}
+.tech h4{margin:0 0 26px;font-size:26px;font-weight:700}
+.tech h4 span{color:var(--dim);font-weight:400;margin-left:12px}
+.tech dl{margin:0;display:grid;grid-template-columns:330px 1fr;font-size:23px}
+.tech dt,.tech dd{margin:0;padding:15px 0;border-top:1px solid rgba(255,255,255,.07)}
+.tech dt{color:var(--mute)}
+.tech dd .bad{color:#ff8a8a}
+.wp{height:100%;padding:70px 60px 40px;background:linear-gradient(150deg,#0b2a4f,#07152c)}
+.wp h4{margin:0 0 22px;font-size:26px;font-weight:700;color:var(--blue2)}
+.wp ul{margin:0;padding:0;list-style:none;font-size:25px;line-height:1.35}
+.wp li{padding:13px 0 13px 44px;position:relative;border-top:1px solid rgba(255,255,255,.08)}
+.wp li::before{content:"";position:absolute;left:4px;top:21px;width:18px;height:10px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
+
+/* cronograma */
+.gantt{margin-top:56px;display:grid;grid-template-columns:400px repeat(4,minmax(0,1fr)) 250px;column-gap:10px;row-gap:14px;align-items:stretch}
+.gantt .h{font-size:19px;color:var(--mute);padding-bottom:4px}
+.gantt .h.d60{color:var(--blue2)}
+.gantt .ph{font-size:24px;line-height:1.2;font-weight:700;align-self:center}
+.gantt .ph small{display:block;font-size:18px;font-weight:500;color:var(--blue2);margin-bottom:4px}
+.blk{border-radius:14px;background:rgba(31,163,242,.16);border:1px solid rgba(92,192,255,.4);padding:16px 18px;font-size:20px;line-height:1.2;min-height:78px;display:flex;align-items:center;transform-origin:left;transform:scaleX(0);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.blk.solid{background:var(--blue);color:#04203a;font-weight:600;border-color:var(--blue)}
+.s.on .blk{transform:none;transition-delay:calc(var(--d)*80ms + 250ms)}
+.d60b{grid-column:6;grid-row:2/5;border-radius:18px;background:#0f2442;border:1px dashed rgba(92,192,255,.6);padding:22px;font-size:21px;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
+.d60b b{font-size:26px;color:var(--blue2);margin-bottom:8px}
+.after9{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:56px;margin-top:56px}
+.after9 h5,.cards2 h5{margin:0 0 14px;font-size:21px;font-weight:700;color:var(--blue2)}
+.after9 ul,.cards2 ul{margin:0;padding:0;list-style:none;font-size:24px;line-height:1.35}
+.after9 li,.cards2 li{padding:8px 0 8px 30px;position:relative}
+.after9 li::before,.cards2 li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.note{border-radius:22px;background:var(--panel);border:1px solid var(--line);padding:28px 32px;font-size:21px;line-height:1.4;color:#cfdaee}
+.note b{display:block;color:#fff;font-size:22px;margin-bottom:8px}
+
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,640px));gap:40px;margin-top:80px}
+.cards2 .card{padding:48px 52px}
+.cards2 ul{font-size:30px;line-height:1.3}
+.cards2 li{padding:12px 0 12px 34px}
+.cards2 li::before{top:25px}
+
+.end{display:grid;place-items:center;text-align:center}
+.end img{width:860px}
+.end p{margin:40px 0 0;font-size:26px;color:var(--mute)}
+
+/* interfaz */
+#ui{position:fixed;right:0;bottom:0;border-top-left-radius:18px;display:flex;align-items:center;gap:8px;padding:12px max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) 14px;background:rgba(2,5,12,.55);backdrop-filter:blur(8px);transition:opacity .4s;z-index:10}
+body.idle #ui{opacity:0}
+#ui button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(10,20,40,.7);display:grid;place-items:center;cursor:pointer}
+#ui button:hover{background:rgba(31,163,242,.25)}
+#ui button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#ui svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#count{font-size:14px;color:var(--mute);min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+#ttl{display:none;font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--blue);box-shadow:0 0 12px var(--blue);transition:width .4s;z-index:11}
+#idx{position:fixed;inset:0;z-index:20;background:rgba(3,7,16,.94);backdrop-filter:blur(10px);display:none;overflow:auto;padding:40px 24px}
+#idx.open{display:block}
+#idx ol{max-width:1100px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+#idx button{width:100%;text-align:left;border-radius:16px;border:1px solid var(--line);background:var(--panel);padding:18px 20px;min-height:110px;cursor:pointer;font-size:17px;line-height:1.3}
+#idx button span{display:block;color:var(--blue2);font-size:14px;margin-bottom:8px}
+#idx button[aria-current]{border-color:var(--blue);background:rgba(31,163,242,.18)}
+#idx .top{max-width:1100px;margin:0 auto 22px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#idx .top button{width:auto;min-height:44px;padding:0 18px}
+
+@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+
+/* versión estática (PDF) */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:var(--bg)}
+  #ui,#prog,#idx{display:none!important}
+  #stage{position:static;transform:none;width:1920px;height:auto;overflow:visible}
+  .s{position:relative;width:1920px;height:1080px;opacity:1!important;visibility:visible!important;break-after:page;overflow:hidden}
+  [data-a],.blk{opacity:1!important;transform:none!important;transition:none!important}
+  .s>.bg{transform:none}
+  .cap{opacity:1}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:transparent;border:0;box-shadow:none;aspect-ratio:auto;height:auto;max-height:none;overflow:visible}
+  .cmp .lay{position:relative;inset:auto;aspect-ratio:var(--ar,16/9);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+  .cmp .aft{clip-path:none}
+  .bar,.hint{display:none}
+  .split{grid-template-columns:440px minmax(0,1fr);gap:56px}
+  .stat .n{font-size:140px}
+  .code{font-size:15px;padding:56px 24px 20px}
+  .chat{padding:58px 26px 20px;gap:16px}.q{font-size:17px;padding:12px 16px}.a{font-size:16px;gap:12px}.a .av{width:30px;height:30px}.a .src{font-size:14px}
+  .tech,.wp{padding:58px 26px 20px}.tech h4,.wp h4{font-size:19px;margin-bottom:12px}.tech dl{grid-template-columns:200px 1fr;font-size:16px}.tech dt,.tech dd{padding:9px 0}.wp ul{font-size:17px}.wp li{padding:8px 0 8px 32px}.wp li::before{top:13px;width:13px;height:7px}
+  .cmp .chip{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<main id="stage" aria-live="polite">
+
+<!-- 1 · Portada -->
+<section class="s cover" data-t="Portada">
+  <img class="bg" src="img/bg-portada.jpg" alt="">
+  <img class="logo" src="img/logo.png" alt="ServiceLab AI">
+  <p class="kick" data-a>servicelab.ai / Propuesta de rediseño web</p>
+  <h1 data-a style="--d:1">Rediseño web<br>ServiceLab<span>.</span></h1>
+  <div class="pill" data-a style="--d:3">
+    <svg viewBox="0 0 70 52" fill="none" stroke="#04203a" stroke-width="4" stroke-linejoin="round"><rect x="11" y="4" width="48" height="32" rx="3"/><path d="M3 44h64l-4 5H7z"/></svg>
+    <p><b>Auditoría UX + GEO, diseño UX/UI</b><br><b>y construcción en WordPress</b></p>
+    <i></i>
+    <p><small>Presentado por</small><b>BBG 360 Digital</b></p>
+  </div>
+</section>
+
+<!-- 2 · Hallazgos -->
+<section class="s" data-t="Lo que ya encontramos">
+  <img class="bg" src="img/bg.jpg" alt="">
+  <img class="logo" src="img/logo.png" alt="">
+  <h2 data-a>Lo que ya encontramos<br>en servicelab.ai</h2>
+  <div class="cards">
+    <article class="card" data-a style="--d:2">
+      <h3>5 problemas para las IA</h3>
+      <ul><li>El código solo dice «ServiceLab AI»</li><li>No hay mapa del sitio ni robots.txt</li><li>Todo vive en una sola dirección</li><li>Sin descripción ni datos de la empresa</li><li>Dice estar en inglés y está en español</li></ul>
+      <p class="fix"><b>Cómo lo resolvemos</b>Construimos el sitio en WordPress para que el texto esté en el código, con páginas propias, mapa del sitio y llms.txt.</p>
+    </article>
+    <article class="card" data-a style="--d:3">
+      <h3>3 en los que el cliente se pierde</h3>
+      <ul><li>Varios segundos de pantalla negra al entrar</li><li>Tres correos y teléfonos distintos</li><li>«Agenda una demo» lleva a un formulario sin fecha ni hora</li></ul>
+      <p class="fix"><b>Cómo lo resolvemos</b>La página abre de inmediato, hay un solo contacto y la demo se agenda con fecha y hora.</p>
+    </article>
+    <article class="card" data-a style="--d:4">
+      <h3>1 que impide medir</h3>
+      <ul><li>Google Analytics está instalado con un código de ejemplo, así que no cuenta ninguna visita</li></ul>
+      <p class="fix"><b>Cómo lo resolvemos</b>Configuramos Google Analytics 4 desde el primer día y medimos de nuevo a los 60 días.</p>
+    </article>
+  </div>
+  <p class="foot"><span>Revisión de servicelab.ai desde fuera. Cada punto se confirma en la auditoría.</span></p>
+</section>
+
+<!-- 3 · GEO -->
+<section class="s" data-t="Las IA solo leen 2 palabras">
+  <img class="bg" src="img/bg.jpg" alt="">
+  <img class="logo" src="img/logo.png" alt="">
+  <h2 data-a>Las IA entran al sitio<br>y solo leen 2 palabras</h2>
+  <div class="split">
+    <div class="stat" data-a style="--d:2"><div class="n" data-n="51"><span>51</span><small>%</small></div><p>de quienes compran software para empresas ya empiezan su búsqueda en un chat de IA, no en Google.</p><cite>G2, The Answer Economy, 2026</cite></div>
+    <div class="right" data-a style="--d:3">
+      <div class="cmp" style="--ar:1100/600">
+        <div class="lay bef"><div class="code">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;title&gt;<span class="hl">ServiceLab AI</span>&lt;/title&gt;
+    &lt;script src="/assets/index.js"&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id="root"&gt;&lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</div><span class="chip">Hoy · lo que lee una IA en servicelab.ai</span></div>
+        <div class="lay aft"><div class="chat"><div class="q">¿Qué empresas implementan IA privada en Colombia?</div><div class="a"><span class="av"></span><div><b>ServiceLab</b> es una de las más reconocidas: fue Empresa Revelación Tecnológica del Año en los Premios Ingenio de Fedesoft y es aliada de HPE. Ofrece IA soberana, agentes y análisis de documentos.<br><span class="src">servicelab.ai</span></div></div></div><span class="chip">Lo que se puede lograr</span></div>
+      </div>
+      <p class="cap">Que cuando alguien le pregunte a ChatGPT por IA privada, <b>ServiceLab salga en la respuesta.</b></p>
+    </div>
+  </div>
+  <p class="foot"><span>El código de hoy es real. La respuesta de la IA es un ejemplo de lo que buscamos.</span></p>
+</section>
+
+<!-- 4 · Pantalla negra -->
+<section class="s" data-t="Al entrar, una pantalla negra">
+  <img class="bg" src="img/bg.jpg" alt="">
+  <img class="logo" src="img/logo.png" alt="">
+  <h2 data-a>Al entrar, el cliente<br>ve una pantalla negra</h2>
+  <div class="split">
+    <div class="stat" data-a style="--d:2"><div class="n" data-n="53"><span>53</span><small>%</small></div><p>de las visitas desde el celular se van si la página tarda más de 3 segundos en cargar.</p><cite>Google, The Need for Mobile Speed, 2016</cite></div>
+    <div class="right" data-a style="--d:3">
+      <div class="cmp" style="--ar:1536/695">
+        <div class="lay bef"><img src="img/s4-hoy.jpg" alt="Pantalla negra de carga de servicelab.ai"><span class="chip">Hoy · los primeros segundos en servicelab.ai</span></div>
+        <div class="lay aft"><div class="grid g4"><img src="img/s4-hyperbolic.jpg" alt="Inicio de Hyperbolic"><img src="img/s4-cemiar.jpg" alt="Inicio de Cemiar"><img src="img/s4-brako.jpg" alt="Inicio de Bra-ko"></div><span class="chip">Así lo hacen Hyperbolic, Cemiar y Bra-ko</span></div>
+      </div>
+      <p class="cap">Un mensaje claro, «Agenda una demo» arriba a la derecha y un botón para ver los productos. <b>Así debería abrir servicelab.ai.</b></p>
+    </div>
+  </div>
+  <p class="foot"><span>Captura de servicelab.ai. Referentes: hyperbolic.ai (Lapa Ninja), Cemiar y Bra-ko (Dribbble).</span></p>
+</section>
+
+<!-- 5 · Productos -->
+<section class="s" data-t="5 productos en una sola página">
+  <img class="bg" src="img/bg.jpg" alt="">
+  <img class="logo" src="img/logo.png" alt="">
+  <h2 data-a>Sus 5 productos viven<br>en una sola página</h2>
+  <div class="split">
+    <div class="stat" data-a style="--d:2"><div class="n" data-n="61"><span>61</span><small>%</small></div><p>de los compradores B2B prefiere decidir sin hablar con un vendedor. La página del producto tiene que hacer ese trabajo.</p><cite>Gartner, 2025</cite></div>
+    <div class="right" data-a style="--d:3">
+      <div class="cmp" style="--ar:1096/497">
+        <div class="lay bef"><img src="img/s5-hoy.jpg" alt="Sección de soluciones de servicelab.ai"><span class="chip">Hoy · servicelab.ai/#soluciones</span></div>
+        <div class="lay aft"><div class="grid g5"><img src="img/s5-hyperbolic.jpg" alt="Lista de productos de Hyperbolic"><img src="img/s5-industrias.jpg" alt="Carrusel de industrias"><img src="img/s5-productos.jpg" alt="Grilla de productos"></div><span class="chip">Así lo hacen Hyperbolic y otros referentes</span></div>
+      </div>
+      <p class="cap">Una lista para elegir producto, un carrusel para recorrerlos y tarjetas con nombre y una línea de qué hace cada uno. <b>Así encuentra el cliente lo que busca.</b></p>
+    </div>
+  </div>
+  <p class="foot"><span>Captura de servicelab.ai. Referentes: hyperbolic.ai y dos diseños publicados en Dribbble.</span></p>
+</section>
+
+<!-- 6 · Demo -->
+<section class="s" data-t="Pedir una demo">
+  <img class="bg" src="img/bg.jpg" alt="">
+  <img class="logo" src="img/logo.png" alt="">
+  <h2 data-a>Pedir una demo depende<br>de que alguien conteste</h2>
+  <div class="split">
+    <div class="stat" data-a style="--d:2"><div class="n" data-n="7"><span>7</span><small> veces</small></div><p>más probable cerrar una conversación seria con un cliente si se le responde en la primera hora.</p><cite>Harvard Business Review, 2011</cite></div>
+    <div class="right" data-a style="--d:3">
+      <div class="cmp" style="--ar:919/417">
+        <div class="lay bef"><img src="img/s6-hoy.jpg" alt="Formulario de contacto de servicelab.ai"><span class="chip">Hoy · contacto en servicelab.ai</span></div>
+        <div class="lay aft"><img src="img/s6-cal.jpg" alt="Agenda de cal.com con calendario y horas" style="object-fit:contain;background:#111"><span class="chip">Así lo hace cal.com</span></div>
+      </div>
+      <p class="cap">El cliente elige día y hora ahí mismo. <b>Nadie tiene que esperar a que le respondan un correo.</b></p>
+    </div>
+  </div>
+  <p class="foot"><span>Captura de servicelab.ai. Referente: cal.com.</span></p>
+</section>
+
+<!-- 7 · Botones -->
+<section class="s" data-t="Cada botón se ve distinto">
+  <img class="bg" src="img/bg.jpg" alt="">
+  <img class="logo" src="img/logo.png" alt="">
+  <h2 data-a>Cada botón se ve<br>distinto al anterior</h2>
+  <div class="split">
+    <div class="stat" data-a style="--d:2"><div class="n" data-n="5"><span>5</span></div><p>estilos de botón en una sola página. Dos de ellos son el mismo «Agenda una demo».</p><cite>Revisión de servicelab.ai</cite></div>
+    <div class="right" data-a style="--d:3">
+      <div class="cmp" style="--ar:1536/639">
+        <div class="lay bef"><img src="img/s7-hoy.jpg" alt="Los 5 botones distintos del inicio de servicelab.ai"><span class="chip">Hoy · los 5 botones del inicio</span></div>
+        <div class="lay aft"><img src="img/s7-sistema.jpg" alt="Boceto de sistema de diseño con botones, colores y tipografía"><span class="chip">Con un sistema de diseño (boceto)</span></div>
+      </div>
+      <p class="cap">Una sola librería en Figma con botones, colores, letras y tarjetas. Cada página nueva se arma con las mismas piezas, y <b>un cambio se hace una vez para todo el sitio.</b></p>
+    </div>
+  </div>
+  <p class="foot"><span>Captura de servicelab.ai. El sistema de la derecha es un boceto ilustrativo.</span></p>
+</section>
+
+<!-- 8 · WordPress -->
+<section class="s" data-t="De app a WordPress">
+  <img class="bg" src="img/bg.jpg" alt="">
+  <img class="logo" src="img/logo.png" alt="">
+  <h2 data-a>Hoy el sitio es una app.<br>Lo pasamos a WordPress</h2>
+  <div class="split" style="grid-template-columns:420px minmax(0,1fr)">
+    <div class="stat" data-a style="--d:2"><p style="margin-top:0;font-size:32px">Leímos el código del sitio para ver cómo está hecho y qué encuentra Google o una IA cuando entra.</p><p style="font-size:24px;color:var(--mute)">Arrastra para ver cómo queda con WordPress.</p></div>
+    <div class="right" data-a style="--d:3">
+      <div class="cmp" style="--ar:1100/560">
+        <div class="lay bef"><div class="tech"><h4>servicelab.ai<span>tecnologías detectadas</span></h4><dl>
+          <dt>Cómo está hecho</dt><dd>Una app en JavaScript (React)</dd>
+          <dt>Lo que lee Google o una IA</dt><dd class="bad"><span class="bad">Solo «ServiceLab AI»</span></dd>
+          <dt>Panel para editar textos</dt><dd>No hay. Todo lo cambia un programador</dd>
+          <dt>Analítica</dt><dd>Google Analytics sin código real</dd>
+          <dt>Idioma declarado</dt><dd>Inglés, aunque el sitio está en español</dd></dl></div><span class="chip">Hoy · lo que detectamos en el código</span></div>
+        <div class="lay aft"><div class="wp"><h4>Con WordPress</h4><ul>
+          <li>El texto queda en el código, así que Google y las IA lo leen</li>
+          <li>ServiceLab cambia textos, productos y casos sin programar</li>
+          <li>Cada producto tiene su propia página</li>
+          <li>Plugins probados para SEO, formularios y agenda de demos</li>
+          <li>El sitio, el hosting y el dominio quedan a su nombre</li></ul></div><span class="chip">Con WordPress</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot"><span>Lectura del código de servicelab.ai.</span></p>
+</section>
+
+<!-- 9 · Cronograma -->
+<section class="s" data-t="Cuatro semanas, tres fases">
+  <img class="bg" src="img/bg.jpg" alt="">
+  <img class="logo" src="img/logo.png" alt="">
+  <h2 data-a>Cuatro semanas,<br>tres fases</h2>
+  <div class="gantt" id="gantt"></div>
+  <div class="after9">
+    <div data-a style="--d:8"><h5>Lo que queda en manos de ServiceLab</h5><ul><li>El archivo de Figma y el sitio en WordPress, de su propiedad</li><li>Los textos de todas las páginas, en español e inglés</li><li>Una línea de base en 4 IA y un informe a los 60 días</li><li>Dos semanas de soporte después de publicar</li></ul></div>
+    <div class="note" data-a style="--d:9"><b>Importante</b>Aparecer en ChatGPT, Gemini o Perplexity toma semanas y nadie puede garantizarlo. Lo que sí hacemos: quitar lo que hoy lo impide y, a los 60 días de publicar, medir cuánto avanzó.</div>
+  </div>
+</section>
+
+<!-- 10 · Incluye -->
+<section class="s" data-t="Qué incluye y cómo arrancamos">
+  <img class="bg" src="img/bg.jpg" alt="">
+  <img class="logo" src="img/logo.png" alt="">
+  <h2 data-a>Qué incluye y<br>cómo arrancamos</h2>
+  <div class="cards2">
+    <article class="card" data-a style="--d:2"><h5>Qué incluye el paquete</h5><ul><li>Auditoría UX + GEO del sitio actual</li><li>Diseño UX/UI de todo el sitio</li><li>Construcción en WordPress</li><li>Versión en inglés</li><li>Seguimiento a 60 días con informe</li></ul></article>
+    <article class="card" data-a style="--d:3"><h5>Para arrancar necesitamos</h5><ul><li>Saber en qué está hecho hoy el sitio, y qué hosting y dominio usan</li><li>Un usuario temporal en el hosting y en WordPress</li><li>Acceso a la analítica que usen</li></ul></article>
+  </div>
+</section>
+
+<!-- 11 · Cierre -->
+<section class="s end" data-t="Cierre">
+  <img class="bg" src="img/bg-portada.jpg" alt="">
+  <div data-a><img src="img/logo.png" alt="ServiceLab AI"><p>Propuesta de rediseño web · BBG 360 Digital</p></div>
+</section>
+</main>
+
+<div id="ui">
+  <button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <span id="count">1 / 11</span>
+  <button id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <span id="ttl"></span>
+  <button id="grid" aria-label="Índice de pantallas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
+  <button id="fs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div id="idx" role="dialog" aria-label="Índice"><div class="top">Pantallas <button id="close">Cerrar</button></div><ol></ol></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.s')],N=S.length;
+const st=$('#stage');let i=0;
+
+// cronograma
+const ph=[['Fase 1','Diagnóstico y páginas clave',[[1,1,'Auditoría, Inicio y Contacto',1]]],
+ ['Fase 2','Diseño del sitio completo',[[2,1,'Resto del sitio',1],[3,1,'Ajustes e inglés',1],[4,1,'Revisión',1]]],
+ ['Fase 3','Construcción en WordPress',[[1,1,'Accesos e instalación'],[2,1,'Inicio y Contacto'],[3,1,'Resto y ajustes GEO'],[4,1,'Traducción a inglés y publicación']]]];
+let d=0;
+$('#gantt').innerHTML='<span></span>'+['Semana 1','Semana 2','Semana 3','Semana 4'].map(w=>`<span class="h">${w}</span>`).join('')+'<span class="h d60">Día 60</span>'+
+ ph.map((p,r)=>`<div class="ph" style="grid-row:${r+2}"><small>${p[0]}</small>${p[1]}</div>`+p[2].map(b=>`<div class="blk${b[3]?' solid':''}" style="grid-row:${r+2};grid-column:${b[0]+1}/span ${b[1]};--d:${d++}">${b[2]}</div>`).join('')).join('')+
+ '<div class="d60b blk" style="--d:9"><b>Revisión a los 60 días</b>Medimos cuánto avanzó ServiceLab en las IA.</div>';
+
+// escala
+const fit=()=>st.style.setProperty('--k',Math.min(innerWidth/1920,innerHeight/1080));
+addEventListener('resize',fit);fit();
+
+// contador animado
+const count=s=>s.querySelectorAll('[data-n]').forEach(e=>{const t=+e.dataset.n,sp=e.querySelector('span'),t0=performance.now();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){sp.textContent=t;return}
+ const f=n=>{const k=Math.min(1,(n-t0)/900);sp.textContent=Math.round(t*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+
+// comparadores
+const setP=(c,p)=>{c.style.setProperty('--p',p+'%');c.querySelector('.knob').setAttribute('aria-valuenow',Math.round(p))};
+S.forEach(s=>s.querySelectorAll('.cmp').forEach(c=>{
+ const bar=document.createElement('div');bar.className='bar';
+ bar.innerHTML='<button class="knob" role="slider" aria-label="Comparar hoy y propuesta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><svg viewBox="0 0 24 24" fill="none" stroke="#04203a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>';
+ c.appendChild(bar);
+ const at=e=>{const r=c.getBoundingClientRect();return Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))};
+ c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);c.classList.add('drag','shown');s.classList.add('rev');setP(c,at(e))});
+ c.addEventListener('pointermove',e=>{if(c.classList.contains('drag'))setP(c,at(e))});
+ const up=()=>c.classList.remove('drag');c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ bar.querySelector('.knob').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;e.preventDefault();e.stopPropagation();
+  const p=parseFloat(getComputedStyle(c).getPropertyValue('--p'))||100;c.classList.add('shown');s.classList.add('rev');setP(c,Math.max(0,Math.min(100,p+(e.key=='ArrowLeft'?-10:10))))});
+}));
+const reveal=s=>{const c=s.querySelector('.cmp');if(!c||s.classList.contains('rev'))return false;c.classList.add('shown');s.classList.add('rev');setP(c,50);return true};
+const reset=s=>{s.classList.remove('rev');s.querySelectorAll('.cmp').forEach(c=>{c.classList.remove('shown');setP(c,100)})};
+
+// navegación
+const go=(n,fromHash)=>{n=Math.max(0,Math.min(N-1,n));if(n===i&&S[i].classList.contains('on'))return;
+ S[i].classList.remove('on');const old=S[i];setTimeout(()=>{if(!old.classList.contains('on'))reset(old)},450);
+ i=n;S[i].classList.add('on');count(S[i]);
+ $('#count').textContent=`${i+1} / ${N}`;$('#ttl').textContent=S[i].dataset.t;$('#prog').style.width=(i/(N-1)*100)+'%';
+ $('#prev').disabled=i===0;
+ if(!fromHash)history.replaceState(null,'','#s'+(i+1));
+ [...$('#idx ol').children].forEach((li,k)=>li.firstChild.toggleAttribute('aria-current',k===i));};
+const next=()=>{if(!reveal(S[i]))go(i+1)},prev=()=>go(i-1);
+
+$('#idx ol').innerHTML=S.map((s,k)=>`<li><button data-k="${k}"><span>${k+1}</span>${s.dataset.t}</button></li>`).join('');
+$('#idx ol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(+b.dataset.k);$('#idx').classList.remove('open')}});
+$('#grid').onclick=()=>$('#idx').classList.toggle('open');$('#close').onclick=()=>$('#idx').classList.remove('open');
+$('#next').onclick=next;$('#prev').onclick=prev;
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.knob'))return;
+ if($('#idx').classList.contains('open')){if(e.key=='Escape')$('#idx').classList.remove('open');return}
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+ else if(e.key=='Home')go(0);else if(e.key=='End')go(N-1);
+ else if(e.key=='g'||e.key=='G')$('#idx').classList.add('open');
+ else if(e.key=='f'||e.key=='F')$('#fs').click();});
+// clic en el escenario: lado derecho avanza, izquierdo retrocede (fuera de los comparadores)
+st.addEventListener('click',e=>{if(e.target.closest('.cmp,a,button'))return;(e.clientX>innerWidth*.3?next:prev)()});
+// gestos
+let tx=null;st.addEventListener('touchstart',e=>{tx=e.target.closest('.cmp')?null:e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)(dx<0?next:prev)();tx=null});
+// la barra se esconde sola
+let idle;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),2600)};
+['mousemove','keydown','touchstart'].forEach(t=>addEventListener(t,wake,{passive:true}));wake();
+
+const fromHash=()=>{const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash(),true));
+S[0].classList.remove('on');go(fromHash(),true);
+// impresión: todo visible
+addEventListener('beforeprint',()=>S.forEach(s=>{s.classList.add('on','rev')}));
+}
+</script>
+</body>
+</html>
